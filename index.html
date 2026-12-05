@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADORE TRENDS | Style Beyond Trends</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- React 18 & Babel CDN (Runs React directly in browser) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Luxury Typography: Cormorant Garamond & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #050505;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+    .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E50914;
+    }
+    .accent-red {
+      color: #E50914;
+    }
+    .bg-accent-red {
+      background-color: #E50914;
+    }
+  </style>
+</head>
+<body class="bg-[#050505] text-white">
+  <div id="root"></div>
+
+  <!-- React Application Script -->
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // --- CURATED SEED INVENTORY (INR ₹) ---
+    const INITIAL_CATALOG = [
+      {
+        id: 'ADR-001',
+        name: 'Sovereign Velvet Evening Jacket',
+        tagline: 'Tailored Italian cut with pure silk peak lapels',
+        category: 'Jackets',
+        price: 8999,
+        originalPrice: 13999,
+        rating: 4.9,
+        stockCount: 14,
+        images: [
+          'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=1000&q=80'
+        ],
+        colors: [
+          { name: 'Onyx Noir', hex: '#0a0a0a' },
+          { name: 'Crimson Burgundy', hex: '#58111a' }
+        ],
+        sizes: ['M', 'L', 'XL'],
+        isNew: true,
+        isBestSeller: true
+      },
+      {
+        id: 'ADR-002',
+        name: 'Monogram Egyptian Cotton Shirt',
+        tagline: '120s two-ply Giza combed long-staple cotton',
+        category: "Men's Shirts",
+        price: 3499,
+        originalPrice: 4999,
+        rating: 4.8,
+        stockCount: 28,
+        images: [
+          'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=1000&q=80'
+        ],
+        colors: [
+          { name: 'Chalk White', hex: '#ffffff' },
+          { name: 'Obsidian Black', hex: '#111111' }
+        ],
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        isNew: true,
+        isBestSeller: false
+      },
+      {
+        id: 'ADR-003',
+        name: 'Heavyweight Minimalist Oversized Tee',
+        tagline: '320 GSM luxury combed French Terry weave',
+        category: 'T-shirts',
+        price: 1899,
+        originalPrice: 2499,
+        rating: 4.7,
+        stockCount: 40,
+        images: [
+          'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=1000&q=80'
+        ],
+        colors: [
+          { name: 'Jet Black', hex: '#000000' },
+          { name: 'Adore Crimson', hex: '#E50914' }
+        ],
+        sizes: ['S', 'M', 'L', 'XL'],
+        isNew: false,
+        isBestSeller: true
+      },
+      {
+        id: 'ADR-004',
+        name: 'Midnight Urban Stealth Hoodie',
+        tagline: 'Sculpted thermal oversized hoodie (450 GSM)',
+        category: 'Hoodies',
+        price: 4499,
+        originalPrice: 5999,
+        rating: 4.9,
+        stockCount: 19,
+        images: [
+          'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=1000&q=80'
+        ],
+        colors: [
+          { name: 'Pitch Black', hex: '#000000' },
+          { name: 'Charcoal Grey', hex: '#333333' }
+        ],
+        sizes: ['M', 'L', 'XL', 'XXL'],
+        isNew: false,
+        isBestSeller: true
+      },
+      {
+        id: 'ADR-005',
+        name: 'Pleated High-Rise Atelier Trousers',
+        tagline: 'Italian wool blend with structured front pleats',
+        category: 'Trousers',
+        price: 3799,
+        originalPrice: 4999,
+        rating: 4.6,
+        stockCount: 8,
+        images: [
+          'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1000&q=80'
+        ],
+        colors: [
+          { name: 'Graphite', hex: '#222222' },
+          { name: 'Warm Khaki', hex: '#c2b280' }
+        ],
+        sizes: ['S', 'M', 'L', 'XL'],
+        isNew: true,
+        isBestSeller: false
+      },
+      {
+        id: 'ADR-006',
+        name: 'Raw Selvedge Japanese Kuroki Jeans',
+        tagline: '14.5oz shuttle-loom red-line indigo selvedge',
+        category: 'Jeans',
+        price: 5299,
+        originalPrice: 6999,
+        rating: 4.9,
+        stockCount: 12,
+        images: [
+          'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1542272604-780c96856592?auto=format&fit=crop&w=1000&q=80'
+        ],
+        colors: [
+          { name: 'Indigo Deep', hex: '#101e3b' }
+        ],
+        sizes: ['S', 'M', 'L', 'XL'],
+        isNew: true,
+        isBestSeller: false
+      },
+      {
+        id: 'ADR-007',
+        name: 'Empress Sculpted Silk Tuxedo Blazer',
+        tagline: 'Peaked lapels with satin covered buttons for women',
+        category: "Women's Fashion",
+        price: 9499,
+        originalPrice: 14500,
+        rating: 5.0,
+        stockCount: 6,
+        images: [
+          'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=80'
+        ],
+        colors: [
+          { name: 'Crimson Red', hex: '#E50914' },
+          { name: 'Pitch Noir', hex: '#0a0a0a' }
+        ],
+        sizes: ['S', 'M', 'L'],
+        isNew: true,
+        isBestSeller: true
+      },
+      {
+        id: 'ADR-008',
+        name: 'Mongolian Cashmere Double-Breasted Coat',
+        tagline: 'Hand-finished tailored winter overcoat',
+        category: 'Jackets',
+        price: 12999,
+        originalPrice: 18999,
+        rating: 4.9,
+        stockCount: 9,
+        images: [
+          'https://images.unsplash.com/photo-1539533018447-63fcce667823?auto=format&fit=crop&w=1000&q=80',
+          'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1000&q=80'
+        ],
+        colors: [
+          { name: 'Camel Tan', hex: '#b89778' },
+          { name: 'Onyx', hex: '#111111' }
+        ],
+        sizes: ['M', 'L', 'XL'],
+        isNew: false,
+        isBestSeller: true
+      }
+    ];
+
+    const CATEGORIES = [
+      'All',
+      'New Arrivals',
+      "Men's Shirts",
+      'T-shirts',
+      'Jackets',
+      'Jeans',
+      'Trousers',
+      'Hoodies',
+      "Women's Fashion"
+    ];
+
+    // --- MAIN APP COMPONENT ---
+    function App() {
+      const [products, setProducts] = useState(() => {
+        const local = localStorage.getItem('adore_products');
+        return local ? JSON.parse(local) : INITIAL_CATALOG;
+      });
+
+      const [cart, setCart] = useState([]);
+      const [wishlist, setWishlist] = useState(['ADR-001', 'ADR-007']);
+      const [orders, setOrders] = useState([
+        {
+          id: 'ADR-884912',
+          date: 'Yesterday',
+          itemsCount: 1,
+          total: 8999,
+          status: 'Shipped',
+          tracking: 'DTDC-99214402'
+        }
+      ]);
+
+      const [activeCategory, setActiveCategory] = useState('All');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [selectedProduct, setSelectedProduct] = useState(null);
+      const [isCartOpen, setIsCartOpen] = useState(false);
+      const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+      const [isAccountOpen, setIsAccountOpen] = useState(false);
+      const [isAdminOpen, setIsAdminOpen] = useState(false);
+      
+      // Coupon state
+      const [couponCode, setCouponCode] = useState('');
+      const [couponDiscount, setCouponDiscount] = useState(0);
+
+      // Order Success Toast / Modal
+      const [lastPlacedOrder, setLastPlacedOrder] = useState(null);
+
+      // Save products to local storage
+      useEffect(() => {
+        localStorage.setItem('adore_products', JSON.stringify(products));
+      }, [products]);
+
+      // Cart Calculations
+      const subtotal = cart.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
+      const discount = Math.round(subtotal * couponDiscount);
+      const shipping = subtotal > 2999 || subtotal === 0 ? 0 : 250;
+      const grandTotal = Math.max(0, subtotal - discount + shipping);
+      const totalCartQty = cart.reduce((acc, item) => acc + item.quantity, 0);
+
+      // Add To Cart Function
+      const addToCart = (product, size = 'M', color = null, quantity = 1) => {
+        const selectedColor = color || (product.colors && product.colors[0]?.name) || 'Default';
+        const key = `${product.id}-${size}-${selectedColor}`;
+        
+        setCart(prev => {
+          const exists = prev.find(item => item.id === key);
+          if (exists) {
+            return prev.map(item => item.id === key ? { ...item, quantity: item.quantity + quantity } : item);
+          }
+          return [...prev, { id: key, product, size, color: selectedColor, quantity }];
+        });
+        setIsCartOpen(true);
+      };
+
+      const removeFromCart = (key) => setCart(prev => prev.filter(item => item.id !== key));
+
+      const updateQty = (key, delta) => {
+        setCart(prev => prev.map(item => {
+          if (item.id === key) {
+            const next = item.quantity + delta;
+            return next > 0 ? { ...item, quantity: next } : null;
+          }
+          return item;
+        }).filter(Boolean));
+      };
+
+      const toggleWishlist = (id) => {
+        setWishlist(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
+      };
+
+      const applyCoupon = (code) => {
+        if (code.toUpperCase() === 'ADORE10') {
+          setCouponCode('ADORE10');
+          setCouponDiscount(0.10);
+          return true;
+        }
+        return false;
+      };
+
+      // Filtered Catalog
+      const filtered = products.filter(p => {
+        const matchesCategory = 
+          activeCategory === 'All' ? true :
+          activeCategory === 'New Arrivals' ? p.isNew :
+          p.category === activeCategory;
+
+        const matchesSearch = searchQuery === '' ? true :
+          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.category.toLowerCase().includes(searchQuery.toLowerCase());
+
+        return matchesCategory && matchesSearch;
+      });
+
+      return (
+        <div className="min-h-screen flex flex-col bg-[#050505]">
+          
+          {/* 1. TOP LUXURY ANNOUNCEMENT */}
+          <div className="bg-[#E50914] text-white text-[10px] md:text-xs tracking-[0.25em] font-semibold py-2 px-4 text-center uppercase">
+            COMPLIMENTARY EXPRESS DELIVERY ACROSS INDIA OVER ₹2,999 • USE CODE <span className="underline font-bold">ADORE10</span> FOR 10% OFF
+          </div>
+
+          {/* 2. HEADER NAVIGATION */}
+          <nav className="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-neutral-900 px-4 sm:px-8 py-4 flex items-center justify-between">
+            {/* Logo */}
+            <div 
+              onClick={() => { setActiveCategory('All'); setSearchQuery(''); }}
+              className="cursor-pointer group flex flex-col"
+            >
+              <span className="font-serif tracking-[0.35em] text-2xl sm:text-3xl font-extrabold uppercase text-white">
+                ADORE <span className="text-[#E50914]">TRENDS</span>
+              </span>
+              <span className="text-[8px] uppercase tracking-[0.45em] text-neutral-400 font-sans -mt-1">
+                Style Beyond Trends
+              </span>
+            </div>
+
+            {/* Desktop Category Navigation */}
+            <div className="hidden lg:flex items-center space-x-6 text-xs uppercase tracking-[0.2em] font-medium text-neutral-400">
+              {CATEGORIES.slice(0, 6).map(cat => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`hover:text-white transition-colors ${activeCategory === cat ? 'text-white border-b border-[#E50914] pb-1 font-bold' : ''}`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+
+            {/* Action Icons */}
+            <div className="flex items-center space-x-4 sm:space-x-6">
+              
+              {/* Search Toggle */}
+              <div className="relative hidden sm:block">
+                <input
+                  type="text"
+                  placeholder="Search catalog..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="bg-neutral-900 border border-neutral-800 text-xs text-white px-3 py-1.5 rounded-none w-44 focus:outline-none focus:border-[#E50914] placeholder-neutral-500"
+                />
+              </div>
+
+              {/* Wishlist Icon */}
+              <button 
+                onClick={() => setIsAccountOpen(true)}
+                className="relative text-neutral-300 hover:text-white"
+                title="Wishlist"
+              >
+                <svg className="w-5 h-5 fill-none stroke-currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+                {wishlist.length > 0 && (
+                  <span className="absolute -top-1 -right-2 bg-neutral-200 text-black text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
+                    {wishlist.length}
+                  </span>
+                )}
+              </button>
+
+              {/* Account Icon */}
+              <button 
+                onClick={() => setIsAccountOpen(true)}
+                className="text-neutral-300 hover:text-white"
+                title="Customer Account"
+              >
+                <svg className="w-5 h-5 fill-none stroke-currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+              </button>
+
+              {/* Admin Portal Toggle */}
+              <button
+                onClick={() => setIsAdminOpen(true)}
+                className="px-2.5 py-1 text-[10px] uppercase font-bold tracking-widest border border-[#E50914] text-[#E50914] hover:bg-[#E50914] hover:text-white transition-colors"
+              >
+                Admin
+              </button>
+
+              {/* Cart Drawer Trigger */}
+              <button
+                onClick={() => setIsCartOpen(true)}
+                className="bg-white text-black hover:bg-neutral-200 transition-colors px-3 py-1.5 flex items-center space-x-2 text-xs font-bold uppercase tracking-wider"
+              >
+                <span>Bag</span>
+                <span className="bg-black text-white px-1.5 py-0.2 rounded-full text-[10px]">
+                  {totalCartQty}
+                </span>
+              </button>
+            </div>
+          </nav>
+
+          {/* 3. EDITORIAL HERO SECTION */}
+          <div className="relative min-h-[75vh] flex items-center justify-center bg-black overflow-hidden px-4">
+            <div 
+              className="absolute inset-0 bg-cover bg-center opacity-60"
+              style={{ backgroundImage: `url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2000&q=85')` }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-black/70" />
+
+            <div className="relative z-10 text-center max-w-3xl mx-auto py-12">
+              <span className="text-[11px] uppercase tracking-[0.4em] font-semibold text-neutral-300 border border-neutral-700/60 px-4 py-1.5 bg-black/40 backdrop-blur-sm inline-block mb-6">
+                Haute Couture • Indian Connoisseurs
+              </span>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-serif font-light uppercase tracking-wider leading-none mb-6">
+                STYLE BEYOND <br />
+                <span className="font-extrabold italic text-[#E50914]">TRENDS.</span>
+              </h1>
+              <p className="text-xs sm:text-sm text-neutral-300 font-light tracking-widest max-w-lg mx-auto leading-relaxed mb-8">
+                Architectural tailoring, hand-combed Egyptian silks, and bespoke garments engineered for unapologetic prestige.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button
+                  onClick={() => {
+                    const el = document.getElementById('catalog-grid');
+                    el?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="w-full sm:w-auto px-8 py-3.5 bg-white text-black hover:bg-[#E50914] hover:text-white uppercase tracking-[0.25em] text-xs font-bold transition-all"
+                >
+                  Shop Collection
+                </button>
+                <button
+                  onClick={() => {
+                    setActiveCategory('New Arrivals');
+                    const el = document.getElementById('catalog-grid');
+                    el?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="w-full sm:w-auto px-8 py-3.5 bg-transparent border border-white text-white hover:bg-white hover:text-black uppercase tracking-[0.25em] text-xs font-bold transition-all"
+                >
+                  New Arrivals
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* 4. PRODUCT CATALOG */}
+          <main id="catalog-grid" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full">
+            
+            {/* Category Filter Buttons */}
+            <div className="flex items-center justify-between border-b border-neutral-900 pb-4 mb-8 overflow-x-auto">
+              <div className="flex space-x-2 min-w-max">
+                {CATEGORIES.map(cat => (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveCategory(cat)}
+                    className={`px-4 py-2 text-xs uppercase tracking-widest font-semibold transition-all ${
+                      activeCategory === cat
+                        ? 'bg-white text-black'
+                        : 'bg-neutral-950 text-neutral-400 hover:text-white border border-neutral-900'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+              <span className="hidden md:block text-xs uppercase tracking-widest text-neutral-500">
+                {filtered.length} Distinct Silhouettes
+              </span>
+            </div>
+
+            {/* Product Grid */}
+            {filtered.length === 0 ? (
+              <div className="text-center py-20 border border-dashed border-neutral-900">
+                <p className="text-neutral-500 uppercase tracking-widest text-xs">No garments match current query.</p>
+                <button
+                  onClick={() => { setActiveCategory('All'); setSearchQuery(''); }}
+                  className="mt-3 text-xs uppercase font-bold text-[#E50914] underline"
+                >
+                  Show All Items
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+                {filtered.map(product => {
+                  const wish = wishlist.includes(product.id);
+                  return (
+                    <div 
+                      key={product.id}
+                      className="group bg-[#0d0d0d] border border-neutral-900 hover:border-neutral-700 flex flex-col justify-between transition-all duration-300"
+                    >
+                      {/* Image Frame */}
+                      <div 
+                        className="relative aspect-[3/4] overflow-hidden bg-neutral-950 cursor-pointer"
+                        onClick={() => setSelectedProduct(product)}
+                      >
+                        <img 
+                          src={product.images[0]} 
+                          alt={product.name}
+                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                        />
+                        
+                        {/* Badges */}
+                        <div className="absolute top-2 left-2 flex flex-col space-y-1">
+                          {product.isNew && (
+                            <span className="bg-white text-black text-[9px] uppercase tracking-widest font-bold px-1.5 py-0.5">
+                              New
+                            </span>
+                          )}
+                          {product.isBestSeller && (
+                            <span className="bg-[#E50914] text-white text-[9px] uppercase tracking-widest font-bold px-1.5 py-0.5">
+                              Best Seller
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Wishlist Toggle Button */}
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleWishlist(product.id);
+                          }}
+                          className={`absolute top-2 right-2 p-1.5 rounded-full backdrop-blur-md ${
+                            wish ? 'bg-[#E50914] text-white' : 'bg-black/60 text-neutral-300 hover:text-white'
+                          }`}
+                        >
+                          <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                          </svg>
+                        </button>
+
+                        {/* Quick Size Overlay */}
+                        <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black via-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex justify-center space-x-1.5">
+                          {product.sizes.map(s => (
+                            <button
+                              key={s}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                addToCart(product, s);
+                              }}
+                              className="w-6 h-6 text-[10px] bg-black text-white hover:bg-[#E50914] border border-neutral-800 uppercase font-bold"
+                            >
+                              {s}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Info */}
+                      <div className="p-3 sm:p-4 flex flex-col justify-between flex-1">
+                        <div>
+                          <span className="text-[9px] uppercase tracking-widest text-[#E50914] font-semibold block mb-0.5">
+                            {product.category}
+                          </span>
+                          <h3 
+                            onClick={() => setSelectedProduct(product)}
+                            className="text-xs sm:text-sm font-semibold text-white tracking-wider cursor-pointer hover:text-neutral-300 line-clamp-1"
+                          >
+                            {product.name}
+                          </h3>
+                          <p className="text-[11px] text-neutral-400 font-light line-clamp-1 mt-0.5">
+                            {product.tagline}
+                          </p>
+                        </div>
+
+                        <div className="pt-3 mt-3 border-t border-neutral-900 flex items-center justify-between">
+                          <div className="flex items-baseline space-x-2">
+                            <span className="text-sm font-bold text-white tracking-wider">
+                              ₹{product.price.toLocaleString('en-IN')}
+                            </span>
+                            {product.originalPrice && (
+                              <span className="text-[11px] text-neutral-500 line-through">
+                                ₹{product.originalPrice.toLocaleString('en-IN')}
+                              </span>
+                            )}
+                          </div>
+                          
+                          <button
+                            onClick={() => setSelectedProduct(product)}
+                            className="text-[10px] uppercase tracking-widest text-neutral-400 hover:text-white underline font-semibold"
+                          >
+                            Inspect
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </main>
+
+          {/* 5. PRODUCT DETAILS MODAL */}
+          {selectedProduct && (
+            <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+              <div className="relative bg-[#0d0d0d] border border-neutral-800 w-full max-w-3xl text-white shadow-2xl overflow-hidden">
+                <button
+                  onClick={() => setSelectedProduct(null)}
+                  className="absolute top-4 right-4 z-20 p-2 text-neutral-400 hover:text-white bg-black/70 rounded-full text-sm font-bold"
+                >
+                  ✕
+                </button>
+
+                <div className="grid grid-cols-1 md:grid-cols-2">
+                  <div className="p-4 bg-neutral-950 flex flex-col items-center">
+                    <img 
+                      src={selectedProduct.images[0]} 
+                      alt={selectedProduct.name}
+                      className="w-full aspect-[4/5] object-cover object-top"
+                    />
+                  </div>
+
+                  <div className="p-6 flex flex-col justify-between">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-[0.3em] text-[#E50914] font-bold">
+                        ADORE TRENDS • {selectedProduct.category}
+                      </span>
+                      <h2 className="text-2xl font-serif font-bold text-white mt-1">
+                        {selectedProduct.name}
+                      </h2>
+                      <p className="text-xs text-neutral-400 mt-1 italic">
+                        {selectedProduct.tagline}
+                      </p>
+
+                      <div className="flex items-baseline space-x-3 mt-4">
+                        <span className="text-2xl font-bold text-white">
+                          ₹{selectedProduct.price.toLocaleString('en-IN')}
+                        </span>
+                        {selectedProduct.originalPrice && (
+                          <span className="text-sm text-neutral-500 line-through">
+                            ₹{selectedProduct.originalPrice.toLocaleString('en-IN')}
+                          </span>
+                        )}
+                        <span className="text-[10px] text-neutral-400 uppercase tracking-widest">(Taxes Included)</span>
+                      </div>
+
+                      {/* Sizes */}
+                      <div className="mt-6">
+                        <span className="text-xs uppercase tracking-widest text-neutral-400 font-semibold block mb-2">Select Size</span>
+                        <div className="grid grid-cols-5 gap-2">
+                          {selectedProduct.sizes.map(s => (
+                            <button
+                              key={s}
+                              onClick={() => {
+                                addToCart(selectedProduct, s);
+                                setSelectedProduct(null);
+                              }}
+                              className="py-2 text-xs border border-neutral-800 bg-black text-white hover:bg-white hover:text-black uppercase font-bold transition-colors"
+                            >
+                              {s}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Stock badge */}
+                      <div className="mt-4 flex items-center space-x-2 text-xs text-emerald-400">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        <span>Ready to dispatch from Mumbai Hub</span>
+                      </div>
+                    </div>
+
+                    <div className="mt-8 pt-4 border-t border-neutral-900">
+                      <button
+                        onClick={() => {
+                          addToCart(selectedProduct, 'M');
+                          setSelectedProduct(null);
+                        }}
+                        className="w-full py-3.5 bg-white text-black hover:bg-[#E50914] hover:text-white uppercase tracking-[0.25em] text-xs font-bold transition-colors"
+                      >
+                        Add To Bag • ₹{selectedProduct.price.toLocaleString('en-IN')}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 6. SLIDE-OVER CART DRAWER */}
+          {isCartOpen && (
+            <div className="fixed inset-0 z-50 overflow-hidden bg-black/80 backdrop-blur-sm">
+              <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
+                <div className="w-screen max-w-md bg-black border-l border-neutral-900 text-white flex flex-col justify-between">
+                  <div className="p-6 border-b border-neutral-900 flex justify-between items-center">
+                    <div>
+                      <h2 className="text-lg font-serif uppercase tracking-widest font-bold">Shopping Bag</h2>
+                      <span className="text-xs text-neutral-500 font-sans">({cart.length} distinct item{cart.length === 1 ? '' : 's'})</span>
+                    </div>
+                    <button onClick={() => setIsCartOpen(false)} className="text-neutral-400 hover:text-white text-lg">✕</button>
+                  </div>
+
+                  <div className="flex-1 overflow-y-auto p-6 space-y-4">
+                    {cart.length === 0 ? (
+                      <div className="text-center py-24 text-neutral-500 uppercase tracking-widest text-xs">
+                        Your bag is currently empty.
+                      </div>
+                    ) : (
+                      cart.map(item => (
+                        <div key={item.id} className="flex space-x-4 border-b border-neutral-900 pb-4">
+                          <img src={item.product.images[0]} alt="" className="w-16 h-20 object-cover bg-neutral-900" />
+                          <div className="flex-1 flex flex-col justify-between">
+                            <div className="flex justify-between items-start">
+                              <h4 className="text-xs font-bold uppercase tracking-wider">{item.product.name}</h4>
+                              <button onClick={() => removeFromCart(item.id)} className="text-xs text-neutral-500 hover:text-[#E50914]">✕</button>
+                            </div>
+                            <div className="text-[11px] text-neutral-400">Size: {item.size} • Color: {item.color}</div>
+                            <div className="flex justify-between items-center mt-2">
+                              <div className="flex items-center border border-neutral-800">
+                                <button onClick={() => updateQty(item.id, -1)} className="px-2 text-xs text-neutral-400">-</button>
+                                <span className="px-2 text-xs font-bold">{item.quantity}</span>
+                                <button onClick={() => updateQty(item.id, 1)} className="px-2 text-xs text-neutral-400">+</button>
+                              </div>
+                              <span className="text-xs font-bold">₹{(item.product.price * item.quantity).toLocaleString('en-IN')}</span>
+                            </div>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+
+                  {cart.length > 0 && (
+                    <div className="p-6 bg-[#0a0a0a] border-t border-neutral-900 space-y-4">
+                      {/* Coupon */}
+                      {couponCode ? (
+                        <div className="text-xs text-emerald-400 flex justify-between bg-neutral-900 p-2">
+                          <span>Coupon <b>{couponCode}</b> Applied (10% Off)</span>
+                          <button onClick={() => { setCouponCode(''); setCouponDiscount(0); }} className="underline text-[10px]">Remove</button>
+                        </div>
+                      ) : (
+                        <div className="flex space-x-2">
+                          <input 
+                            type="text" 
+                            placeholder="Promo Code (ADORE10)"
+                            id="coupon-input"
+                            className="bg-black border border-neutral-800 px-3 py-1.5 text-xs text-white uppercase tracking-wider flex-1"
+                          />
+                          <button
+                            onClick={() => {
+                              const val = document.getElementById('coupon-input').value;
+                              if (!applyCoupon(val)) alert('Invalid coupon. Use code ADORE10');
+                            }}
+                            className="px-4 py-1.5 bg-neutral-800 hover:bg-neutral-700 text-xs uppercase font-bold"
+                          >
+                            Apply
+                          </button>
+                        </div>
+                      )}
+
+                      <div className="space-y-1.5 text-xs text-neutral-400 pt-2 border-t border-neutral-900">
+                        <div className="flex justify-between">
+                          <span>Subtotal</span>
+                          <span className="text-white">₹{subtotal.toLocaleString('en-IN')}</span>
+                        </div>
+                        {discount > 0 && (
+                          <div className="flex justify-between text-emerald-400">
+                            <span>Discount</span>
+                            <span>-₹{discount.toLocaleString('en-IN')}</span>
+                          </div>
+                        )}
+                        <div className="flex justify-between">
+                          <span>Shipping (PAN India)</span>
+                          <span className="text-white">{shipping === 0 ? 'COMPLIMENTARY' : '₹250'}</span>
+                        </div>
+                        <div className="flex justify-between text-sm font-bold text-white pt-2 border-t border-neutral-800">
+                          <span>Grand Total</span>
+                          <span className="text-base">₹{grandTotal.toLocaleString('en-IN')}</span>
+                        </div>
+                      </div>
+
+                      <button
+                        onClick={() => {
+                          setIsCartOpen(false);
+                          setIsCheckoutOpen(true);
+                        }}
+                        className="w-full py-3.5 bg-white text-black hover:bg-[#E50914] hover:text-white uppercase tracking-[0.25em] text-xs font-bold transition-colors"
+                      >
+                        Proceed To Indian Checkout
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 7. COMPLETE CHECKOUT MODAL */}
+          {isCheckoutOpen && (
+            <div className="fixed inset-0 z-50 overflow-y-auto bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+              <div className="relative bg-[#0d0d0d] border border-neutral-800 w-full max-w-2xl text-white p-6 sm:p-8">
+                <button onClick={() => setIsCheckoutOpen(false)} className="absolute top-4 right-4 text-neutral-400 hover:text-white text-base">✕</button>
+                
+                {lastPlacedOrder ? (
+                  <div className="text-center py-8 space-y-4">
+                    <div className="w-14 h-14 bg-emerald-500/20 text-emerald-400 border border-emerald-500 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+                    <span className="text-[10px] uppercase tracking-[0.3em] text-[#E50914] font-bold">Payment Verified</span>
+                    <h2 className="text-2xl font-serif font-bold uppercase tracking-wider">Your Order Is Confirmed</h2>
+                    <p className="text-xs text-neutral-400 max-w-sm mx-auto">
+                      Order reference <b className="text-white">{lastPlacedOrder.id}</b> has been received. Consignment is being packed at the Mumbai fulfillment center.
+                    </p>
+                    <button
+                      onClick={() => {
+                        setLastPlacedOrder(null);
+                        setIsCheckoutOpen(false);
+                      }}
+                      className="mt-4 px-8 py-3 bg-white text-black uppercase tracking-widest text-xs font-bold hover:bg-[#E50914] hover:text-white transition-colors"
+                    >
+                      Return to Store
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={(e) => {
+                    e.preventDefault();
+                    const newOrd = {
+                      id: `ADR-${Math.floor(100000 + Math.random() * 900000)}`,
+                      date: 'Today',
+                      itemsCount: cart.length,
+                      total: grandTotal,
+                      status: 'Placed',
+                      tracking: `DTDC-${Math.floor(10000000 + Math.random() * 90000000)}`
+                    };
+                    setOrders([newOrd, ...orders]);
+                    setLastPlacedOrder(newOrd);
+                    setCart([]);
+                  }} className="space-y-4">
+                    
+                    <div className="border-b border-neutral-900 pb-3">
+                      <span className="text-[10px] uppercase tracking-[0.3em] text-[#E50914] font-bold">Checkout</span>
+                      <h2 className="text-xl font-serif uppercase tracking-widest text-white mt-1">Shipping & Payment Details</h2>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Full Name</label>
+                        <input required defaultValue="Aarav Sharma" className="w-full bg-black border border-neutral-800 px-3 py-2 text-xs text-white" />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Mobile (+91)</label>
+                        <input required defaultValue="+91 98200 45678" className="w-full bg-black border border-neutral-800 px-3 py-2 text-xs text-white" />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Street Address</label>
+                        <input required defaultValue="Penthouse 4B, Signature Avenue, Altamount Road" className="w-full bg-black border border-neutral-800 px-3 py-2 text-xs text-white" />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">City</label>
+                        <input required defaultValue="Mumbai" className="w-full bg-black border border-neutral-800 px-3 py-2 text-xs text-white" />
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">State</label>
+                          <input required defaultValue="Maharashtra" className="w-full bg-black border border-neutral-800 px-3 py-2 text-xs text-white" />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">PIN Code</label>
+                          <input required defaultValue="400026" maxLength={6} className="w-full bg-black border border-neutral-800 px-3 py-2 text-xs text-white" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="pt-3 border-t border-neutral-900">
+                      <span className="text-[10px] uppercase tracking-widest text-neutral-400 block mb-2 font-bold">Select Verified Gateway</span>
+                      <div className="grid grid-cols-2 gap-3 text-xs">
+                        <label className="p-3 border border-[#E50914] bg-neutral-950 flex flex-col cursor-pointer">
+                          <span className="font-bold">Razorpay UPI & Cards</span>
+                          <span className="text-[10px] text-neutral-400">Google Pay, PhonePe, Cards, NetBanking</span>
+                        </label>
+                        <label className="p-3 border border-neutral-800 bg-neutral-950 flex flex-col cursor-pointer opacity-70">
+                          <span className="font-bold">Cash On Delivery</span>
+                          <span className="text-[10px] text-neutral-400">Doorstep QR verification</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-neutral-900 flex justify-between items-center">
+                      <div>
+                        <span className="text-[10px] uppercase text-neutral-400 block">Total Amount</span>
+                        <span className="text-xl font-bold font-serif">₹{grandTotal.toLocaleString('en-IN')}</span>
+                      </div>
+                      <button
+                        type="submit"
+                        className="px-6 py-3 bg-white text-black hover:bg-[#E50914] hover:text-white uppercase tracking-widest text-xs font-bold transition-colors"
+                      >
+                        Authorize & Place Order
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* 8. ADMIN DASHBOARD */}
+          {isAdminOpen && (
+            <div className="fixed inset-0 z-50 overflow-y-auto bg-black text-white p-4 sm:p-8">
+              <div className="max-w-6xl mx-auto space-y-6">
+                <div className="flex justify-between items-center border-b border-neutral-900 pb-4">
+                  <div className="flex items-center space-x-3">
+                    <span className="w-3 h-3 rounded-full bg-[#E50914] animate-pulse"></span>
+                    <h2 className="text-xl font-serif font-bold uppercase tracking-widest">Adore Trends Executive Portal</h2>
+                  </div>
+                  <button onClick={() => setIsAdminOpen(false)} className="px-4 py-2 border border-neutral-800 text-xs uppercase tracking-widest font-bold hover:bg-white hover:text-black">Exit Admin</button>
+                </div>
+
+                {/* KPI metrics */}
+                <div className="grid grid-cols-3 gap-4 text-xs uppercase tracking-wider">
+                  <div className="bg-[#0f0f0f] border border-neutral-900 p-4">
+                    <span className="text-neutral-500">Gross Orders</span>
+                    <div className="text-2xl font-serif font-bold text-white mt-1">{orders.length}</div>
+                  </div>
+                  <div className="bg-[#0f0f0f] border border-neutral-900 p-4">
+                    <span className="text-neutral-500">Active SKUs</span>
+                    <div className="text-2xl font-serif font-bold text-white mt-1">{products.length}</div>
+                  </div>
+                  <div className="bg-[#0f0f0f] border border-neutral-900 p-4">
+                    <span className="text-neutral-500">Low Stock SKUs</span>
+                    <div className="text-2xl font-serif font-bold text-[#E50914] mt-1">
+                      {products.filter(p => p.stockCount <= 10).length}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Live Products Editor */}
+                <div className="bg-[#0a0a0a] border border-neutral-900 p-6 space-y-4">
+                  <h3 className="font-serif text-lg font-bold uppercase tracking-wider">Store Inventory & Prices</h3>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs text-neutral-300">
+                      <thead className="bg-neutral-950 text-neutral-500 uppercase tracking-widest text-[10px]">
+                        <tr>
+                          <th className="p-3">Garment</th>
+                          <th className="p-3">Category</th>
+                          <th className="p-3">Price (₹)</th>
+                          <th className="p-3">Stock Units</th>
+                          <th className="p-3">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-neutral-900">
+                        {products.map(p => (
+                          <tr key={p.id} className="hover:bg-neutral-900/50">
+                            <td className="p-3 font-semibold text-white">{p.name}</td>
+                            <td className="p-3">{p.category}</td>
+                            <td className="p-3">
+                              <input
+                                type="number"
+                                value={p.price}
+                                onChange={(e) => {
+                                  const val = Number(e.target.value);
+                                  setProducts(products.map(item => item.id === p.id ? { ...item, price: val } : item));
+                                }}
+                                className="w-24 bg-black border border-neutral-800 px-2 py-1 text-white"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <input
+                                type="number"
+                                value={p.stockCount}
+                                onChange={(e) => {
+                                  const val = Number(e.target.value);
+                                  setProducts(products.map(item => item.id === p.id ? { ...item, stockCount: val } : item));
+                                }}
+                                className="w-20 bg-black border border-neutral-800 px-2 py-1 text-white"
+                              />
+                            </td>
+                            <td className="p-3">
+                              <button
+                                onClick={() => setProducts(products.filter(item => item.id !== p.id))}
+                                className="text-neutral-500 hover:text-[#E50914] text-[10px] uppercase font-bold"
+                              >
+                                Delete
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Orders table */}
+                <div className="bg-[#0a0a0a] border border-neutral-900 p-6 space-y-3">
+                  <h3 className="font-serif text-lg font-bold uppercase tracking-wider">Live Customer Orders</h3>
+                  {orders.map(o => (
+                    <div key={o.id} className="flex justify-between items-center text-xs border border-neutral-900 p-3 bg-black">
+                      <div>
+                        <span className="font-bold text-white">Order #{o.id}</span>
+                        <span className="text-neutral-500 ml-3">DTDC: {o.tracking}</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <span className="font-bold">₹{o.total.toLocaleString('en-IN')}</span>
+                        <span className="px-2 py-1 bg-neutral-900 text-[#E50914] uppercase text-[10px] font-bold">{o.status}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 9. CUSTOMER ACCOUNT & WISHLIST MODAL */}
+          {isAccountOpen && (
+            <div className="fixed inset-0 z-50 overflow-y-auto bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+              <div className="relative bg-[#0d0d0d] border border-neutral-800 w-full max-w-xl text-white p-6 sm:p-8">
+                <button onClick={() => setIsAccountOpen(false)} className="absolute top-4 right-4 text-neutral-400 hover:text-white">✕</button>
+                
+                <span className="text-[10px] uppercase tracking-[0.3em] text-[#E50914] font-bold">Privilege Membership</span>
+                <h2 className="text-2xl font-serif uppercase tracking-widest text-white mt-1">Account & Wishlist</h2>
+                
+                <div className="mt-6 border-b border-neutral-900 pb-4">
+                  <p className="text-xs text-neutral-400">Signed In As: <b className="text-white">Kabir Singhania (kabir@adoretrends.com)</b></p>
+                  <p className="text-[11px] text-neutral-500">Shipping: Penthouse 4B, Altamount Road, Mumbai 400026</p>
+                </div>
+
+                <div className="mt-6">
+                  <h3 className="text-xs uppercase tracking-widest font-bold mb-3">Saved Wishlist ({wishlist.length} Items)</h3>
+                  <div className="space-y-2 max-h-60 overflow-y-auto">
+                    {products.filter(p => wishlist.includes(p.id)).map(p => (
+                      <div key={p.id} className="flex justify-between items-center p-2 bg-neutral-950 border border-neutral-900 text-xs">
+                        <div className="flex items-center space-x-3">
+                          <img src={p.images[0]} alt="" className="w-10 h-12 object-cover" />
+                          <div>
+                            <div className="font-bold">{p.name}</div>
+                            <div className="text-neutral-400">₹{p.price.toLocaleString('en-IN')}</div>
+                          </div>
+                        </div>
+                        <button
+                          onClick={() => {
+                            addToCart(p);
+                            setIsAccountOpen(false);
+                          }}
+                          className="px-3 py-1 bg-white text-black hover:bg-[#E50914] hover:text-white text-[10px] uppercase font-bold"
+                        >
+                          Add to Bag
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 10. LUXURY FOOTER */}
+          <footer className="bg-black border-t border-neutral-900 text-white mt-auto py-12 px-6">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-xs">
+              <div>
+                <span className="font-serif tracking-[0.3em] text-xl font-extrabold uppercase">
+                  ADORE <span className="text-[#E50914]">TRENDS</span>
+                </span>
+                <p className="text-[10px] uppercase tracking-[0.3em] text-neutral-500 mt-1">Style Beyond Trends</p>
+                <p className="text-neutral-400 mt-3 font-light leading-relaxed">
+                  Headquartered in Mumbai, India. Defining luxury clothing with bespoke silhouettes and certified hand-loomed fibers.
+                </p>
+              </div>
+
+              <div>
+                <h4 className="uppercase tracking-widest font-bold mb-3">Signature Drops</h4>
+                <ul className="space-y-2 text-neutral-400">
+                  <li>Men's Shirts & Overcoats</li>
+                  <li>Pure Egyptian Giza Cotton</li>
+                  <li>Atelier Silk Blazers</li>
+                  <li>Japanese Raw Selvedge Denim</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="uppercase tracking-widest font-bold mb-3">Concierge</h4>
+                <ul className="space-y-2 text-neutral-400">
+                  <li>24/7 VIP WhatsApp Assistance</li>
+                  <li>Complimentary PAN-India Express Delivery</li>
+                  <li>7-Day Hassle-Free Size Exchange</li>
+                  <li>256-Bit Razorpay Protected Payments</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 className="uppercase tracking-widest font-bold mb-3">Join The Inner Circle</h4>
+                <p className="text-neutral-400 mb-2">Receive private invitations to confidential runway drops.</p>
+                <div className="flex">
+                  <input type="email" placeholder="Your Email" className="bg-neutral-900 border border-neutral-800 px-3 py-2 text-xs flex-1 text-white" />
+                  <button className="px-4 py-2 bg-white text-black hover:bg-[#E50914] hover:text-white font-bold uppercase text-[10px]">Join</button>
+                </div>
+              </div>
+            </div>
+
+            <div className="max-w-7xl mx-auto border-t border-neutral-900 mt-8 pt-6 text-center text-neutral-600 text-[11px]">
+              © 2026 ADORE TRENDS Pvt. Ltd. All Rights Reserved. Style Beyond Trends.
+            </div>
+          </footer>
+
+        </div>
+      );
+    }
+
+    // Render the React application
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
